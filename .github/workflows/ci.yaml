@@ -1,0 +1,27 @@
+name: Node DevOps CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  continuous-integration:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: १. गिटहबवरून कोड घेणे (Checkout)
+      uses: actions/checkout@v4
+
+    - name: २. नोड जेएस सेट करणे (Set up Node)
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: ३. डिपेंडन्सीज इन्स्टॉल करणे (Install dependencies)
+      run: npm install
+
+    - name: ४. कोडची टेस्ट रन करणे (Run Test)
+      run: npm test
+
+    - name: ५. डॉकर इमेज बिल्ड करून पाहणे (Build Docker)
+      run: docker build -t my-optimized-app:latest .

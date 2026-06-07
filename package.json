@@ -1,0 +1,11 @@
+{
+  "name": "optimized-ci-app",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
